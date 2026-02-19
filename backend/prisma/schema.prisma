@@ -1,0 +1,35 @@
+// backend/prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String
+  roleId    Int?
+  role      Role?    @relation(fields: [roleId], references: [id])
+}
+
+model Role {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique // ej: "ADMIN", "Visitannte"
+  users       User[]
+  permissions Permission[] @relation("RoleToPermission")
+}
+
+model Permission {
+  id    Int    @id @default(autoincrement())
+  name  String @unique // ej: "CREATE_USER", "DELETE_ANY"
+  roles Role[] @relation("RoleToPermission")
+}
+
+
+
