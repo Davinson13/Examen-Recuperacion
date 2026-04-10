@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Auth from './pages/Auth';
 import SidebarLayout from './components/SidebarLayout';
 import Dashboard from './pages/Dashboard';
+import Yugiho from './pages/Yugiho';
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const token = localStorage.getItem('token');
@@ -16,6 +17,7 @@ const App: React.FC = () => {
         <Route path="/" element={<Auth />} />
         <Route path="/dashboard" element={<ProtectedRoute><SidebarLayout /></ProtectedRoute>}>
           <Route index element={<Dashboard />} />
+          <Route index element={<Yugiho />} />
         </Route>
       </Routes>
     </BrowserRouter>

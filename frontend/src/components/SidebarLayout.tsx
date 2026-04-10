@@ -18,6 +18,7 @@ const SidebarLayout: React.FC = () => {
         </div>
         <nav className="flex-1 p-4 space-y-2">
           <Link to="/dashboard" className="block p-3 rounded-xl hover:bg-slate-800 transition">Usuarios</Link>
+          <Link to="/dashboard/yugiho" className="block p-3 rounded-xl hover:bg-slate-800 transition">Yugiho</Link>
 
         </nav>
         <div className="p-4 border-t border-slate-700">
